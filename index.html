@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #3a0000;
+    color: #d9d9d9;
+    text-align: center;
+}
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 15px;
+    border: 2px solid #b30000;
+    box-shadow: 0 0 15px #ff0000;
+}
+h1 {
+    color: #ffffff;
+    text-shadow: 0 0 10px #ff0000;
+    text-align: center;
+}
+#mensajeAnfitrion {
+    color: #f0f0f0; /* blanco perla */
+    text-shadow: 0 0 8px #ff0000; /* brillo rojo neon */
+    margin: 20px 0;
+    line-height: 1.5;
+    text-align: justify; /* solo el mensaje justificado */
+}
+.timer {
+    font-size: 2rem;
+    margin: 20px 0;
+    letter-spacing: 3px;
+    color: #e6e6e6;
+    text-align: center; /* centrado */
+}
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #999;
+    background: #1a1a1a;
+    color: #e6e6e6;
+    font-size: 1rem;
+    display: block;
+    margin-left: auto;
+    margin-right: auto; /* centrado */
+}
+button {
+    background: #555555; /* plateado oscuro */
+    color: #fff;
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 0 10px #999999;
+}
+button:hover { background: #777777; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>¡Estás Invitado!</h1>
+
+    <h3 style="text-align:center;">Falta para el evento:</h3>
+    <div class="timer" id="countdown">Cargando...</div>
+
+    <div id="mensajeAnfitrion">
+        Estás invitado al cumpleaños de Raúl Vergara Velis "Jarocho". Será el 20 de diciembre a las 15:00 h en el Salón Venecia. Tu presencia hará que esta celebración sea especial. ¡No faltes!
+    </div>
+
+    <input id="nombre" type="text" placeholder="Escribe tu nombre">
+    <button onclick="confirmarWhatsApp()">Confirmar asistencia</button>
+
+    <button onclick="location.href='https://maps.app.goo.gl/fXPkYRCqNTpeR4p4A'">Ubicación</button>
+</div>
+
+<script>
+// ===== CUENTA REGRESIVA =====
+const fechaEvento = new Date("2025-12-20T15:00:00").getTime();
+function actualizarCuenta() {
+    const ahora = new Date().getTime();
+    const diff = fechaEvento - ahora;
+    if(diff <= 0){
+        document.getElementById("countdown").innerHTML = "¡El evento ha comenzado!";
+        return;
+    }
+    const dias = Math.floor(diff / (1000*60*60*24));
+    const horas = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const minutos = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const segundos = Math.floor((diff % (1000*60)) / 1000);
+    document.getElementById("countdown").innerHTML = `${dias}D ${horas}H ${minutos}M ${segundos}S`;
+}
+setInterval(actualizarCuenta,1000);
+actualizarCuenta();
+
+// ===== FUNCION WHATSAPP =====
+function confirmarWhatsApp(){
+    const nombre = document.getElementById("nombre").value.trim();
+    if(!nombre){
+        alert("Escribe tu nombre para confirmar");
+        return;
+    }
+    const numero = "522413452442"; // tu número con código de México
+    const mensaje = `Hola, soy ${nombre} y confirmo mi asistencia al cumpleaños de Raúl Vergara Velis`;
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
